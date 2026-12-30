@@ -1,0 +1,270 @@
+{
+  "3": {
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_w6a8.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "🧠 Diffusion Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "clip_name": "qwen3.5_9b_ultra_uncensored_heretic_int8_convrot.safetensors",
+      "clip_type": "minimax",
+      "enable_platos_key": true,
+      "platos_key_file": "minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors",
+      "enable_vision_key": true,
+      "key_strength": 1,
+      "device": "default",
+      "reference_size": "auto"
+    },
+    "class_type": "CraftyTextEncoderLoader",
+    "_meta": {
+      "title": "⚡ Crafty Text Encoder (+ Plato's Key)",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "vae_name": "minimax_h3_sol_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "🎞️ Video VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "🔊 Audio VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "7": {
+    "inputs": {
+      "lora_1": "minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors",
+      "strength_1": 1,
+      "enabled_1": true,
+      "lora_2": "None",
+      "strength_2": 1,
+      "enabled_2": true,
+      "lora_3": "None",
+      "strength_3": 1,
+      "enabled_3": true,
+      "lora_4": "None",
+      "strength_4": 1,
+      "enabled_4": true,
+      "lora_5": "None",
+      "strength_5": 1,
+      "enabled_5": true,
+      "lora_6": "None",
+      "strength_6": 1,
+      "enabled_6": true,
+      "model": [
+        "3",
+        0
+      ],
+      "clip": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "CraftyLoraStacker",
+    "_meta": {
+      "title": "🧩 Crafty LoRA Stacker (6 Slots)",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "8": {
+    "inputs": {
+      "seed": 755404379948845,
+      "mode": "fixed"
+    },
+    "class_type": "CraftySeedControl",
+    "_meta": {
+      "title": "🎲 Crafty Seed Control",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "9": {
+    "inputs": {
+      "model_adapter": "minimax_h3",
+      "mode": "REF2VA",
+      "width": 544,
+      "height": 960,
+      "duration": 10,
+      "fps": 24,
+      "ref_image_size": "match",
+      "prompt": "<Picture 1> is the young strawberry protagonist in her red gala dress. <Picture 2> shows the three fruit servants: old lemon butler with white mustache and round glasses, purple grape maid with white apron, grumpy orange doorman with cap. Keep every face exact, clearly different from each other, no humans, only these four fruit characters. Vertical 9:16 cinematic 3D animation, warm mansion light. Frame one is already the crisis: the strawberry storms down the grand mansion hall straight toward camera holding a big golden key, camera tracking backward fast, columns and chandeliers sweeping past with strong parallax, her dress flowing, real visible steps. The lemon butler and grape maid bow as she passes, the orange doorman pulls open a tall door for her. She does not speak while walking. In the last two seconds she stops close to camera, waist up, face large, raises the golden key beside her face and says in a young emotional female voice, clear Latin American Spanish, close microphone, slow intelligible pronunciation, exact lip sync: \"Esta noche, la mansión es mía.\" Single voice only, no background voices, no echo, no reverb, no music while she speaks, only a soft dramatic sting after the line.",
+      "state_json": "{\"cast_items\":[{\"type\":\"image\",\"filename\":\"ShowrunnerRefs/P-H3_00002_.png\",\"abs_path\":\"D:\\\\ComfyUI_windows_portable\\\\ComfyUI\\\\input\\\\ShowrunnerRefs\\\\P-H3_00002_.png\",\"width\":2176,\"height\":3872,\"h3_tokens\":2064,\"label\":\"Fresa\",\"enabled\":true},{\"type\":\"image\",\"filename\":\"ShowrunnerRefs/P-H3_00004_.png\",\"abs_path\":\"D:\\\\ComfyUI_windows_portable\\\\ComfyUI\\\\input\\\\ShowrunnerRefs\\\\P-H3_00004_.png\",\"width\":2176,\"height\":3872,\"h3_tokens\":2064,\"label\":\"Piña\",\"enabled\":false},{\"type\":\"image\",\"filename\":\"ShowrunnerRefs/P-H3_00006_.png\",\"abs_path\":\"D:\\\\ComfyUI_windows_portable\\\\ComfyUI\\\\input\\\\ShowrunnerRefs\\\\P-H3_00006_.png\",\"width\":2176,\"height\":3872,\"h3_tokens\":2064,\"label\":\"Sirvientes\",\"enabled\":true}],\"refmods\":[],\"continuity\":{\"session_id\":\"default\",\"operation\":\"new\",\"source_clip_id\":\"clip_1798617384492_12f674\",\"overlap_frames\":22,\"save_checkpoint\":true}}",
+      "clip": [
+        "7",
+        1
+      ],
+      "vae": [
+        "5",
+        0
+      ],
+      "audio_vae": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "CraftyShowrunnerDirector",
+    "_meta": {
+      "title": "🎬 Crafty Showrunner Director",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "10": {
+    "inputs": {
+      "tiny_vae": "taeh3.safetensors",
+      "max_resolution": 1024,
+      "preview_frames": 445,
+      "preview_fps": 24,
+      "jpeg_quality": 80,
+      "suppress_default_preview": true,
+      "model": [
+        "7",
+        0
+      ],
+      "audio_vae": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "CraftyLivePreview",
+    "_meta": {
+      "title": "👁️ Crafty Live Preview",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "11": {
+    "inputs": {
+      "steps": 8,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "video_shift": 12,
+      "audio_shift": 3,
+      "spark_mode": "Both Passes",
+      "spark_keep_percent": 50,
+      "spark_start_percent": 0.2,
+      "pure_clean_finish": false,
+      "pure_finish_steps": 2,
+      "enable_hires_regen": false,
+      "regen_target": "Original",
+      "regen_clean_finish": true,
+      "regen_refiner_lora": "open_h3_regenerate_2k_native_svd_e0999_comfyui.safetensors",
+      "regen_lora_strength": 0.5,
+      "regen_refine_start": 0.7,
+      "regen_refine_strength": 0.42,
+      "attention_backend": "comfy kitchen attention",
+      "headgroup_tuning": "auto",
+      "head_groups": 7,
+      "block_input": "release early",
+      "chunk_feed_forward": true,
+      "chunk_tokens": 4096,
+      "final_layer": "chunked norm (bit-exact)",
+      "context_windows": "Off",
+      "context_length": 124,
+      "context_overlap": 39,
+      "evict_te_from_ram": true,
+      "regen_pieces": "Auto",
+      "small_first_steps": 0,
+      "model": [
+        "10",
+        0
+      ],
+      "positive": [
+        "9",
+        0
+      ],
+      "latent": [
+        "9",
+        1
+      ],
+      "video_vae": [
+        "5",
+        0
+      ],
+      "audio_vae": [
+        "6",
+        0
+      ],
+      "seed": [
+        "8",
+        0
+      ],
+      "clean_model": [
+        "3",
+        0
+      ],
+      "continuity_ctx": [
+        "9",
+        2
+      ]
+    },
+    "class_type": "CraftyH3SamplerEngine",
+    "_meta": {
+      "title": "⚙️ Crafty H3 Engine",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "12": {
+    "inputs": {
+      "frame_rate": [
+        "9",
+        4
+      ],
+      "codec": "H.265 (HEVC 10-bit NVENC)",
+      "quality": 10,
+      "filename_prefix": "Crafty/Showrunner/video",
+      "save_first_frame": true,
+      "save_last_frame": true,
+      "trim_leading_frames": 0,
+      "unload_after_save": false,
+      "images": [
+        "11",
+        0
+      ],
+      "audio": [
+        "11",
+        1
+      ],
+      "continuity_ctx": [
+        "9",
+        2
+      ]
+    },
+    "class_type": "CraftyVideoCombine",
+    "_meta": {
+      "title": "💾 Save Video (10-bit NVENC)",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  }
+}

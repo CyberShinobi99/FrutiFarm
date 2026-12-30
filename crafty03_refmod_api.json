@@ -1,0 +1,100 @@
+{
+  "3": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "1 · Video VAE (Full FP16 Master)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "folder": "",
+      "max_items": 9,
+      "max_frames": 5,
+      "max_edge": 2048
+    },
+    "class_type": "MiniMaxH3RefModFolderLoader",
+    "_meta": {
+      "title": "2 · Source Photo Folder (3 or 4 Photos)",
+      "aux_id": "Luisacaotica/ComfyUI-MiniMaxH3Mod",
+      "ver": "54f93eb6569fe35c9303e9bceb1c8b66c5722bbf"
+    }
+  },
+  "5": {
+    "inputs": {
+      "name": "example_subject",
+      "mode": "Full Reference",
+      "concept_type": "identity",
+      "background_retention": 0,
+      "ref_resolution": 896,
+      "pool_h": 16,
+      "pool_w": 16,
+      "latent_frames": 16,
+      "identity": 0,
+      "merge": false,
+      "motion_only": false,
+      "multiplier": 1,
+      "max_tokens": 0,
+      "description": "",
+      "save": true,
+      "extraction_preset": "manual",
+      "subfolder": "",
+      "budget_policy": "truncate",
+      "image_refs": "separate",
+      "refs_bundle": [
+        "4",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3RefModExtract",
+    "_meta": {
+      "title": "3 · Extract H3 RefMod (Saves to models/refmods/)",
+      "aux_id": "Luisacaotica/ComfyUI-MiniMaxH3Mod",
+      "ver": "54f93eb6569fe35c9303e9bceb1c8b66c5722bbf"
+    }
+  },
+  "6": {
+    "inputs": {
+      "index": 0,
+      "preview": "stored",
+      "strength": 0.5,
+      "visual_preview": "first_frame",
+      "mods": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3RefModInspect",
+    "_meta": {
+      "title": "4 · Sanity Check Decode",
+      "aux_id": "Luisacaotica/ComfyUI-MiniMaxH3Mod",
+      "ver": "54f93eb6569fe35c9303e9bceb1c8b66c5722bbf"
+    }
+  },
+  "7": {
+    "inputs": {
+      "images": [
+        "6",
+        1
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Saved RefMod Frame 1 Preview",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  }
+}

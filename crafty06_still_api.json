@@ -1,0 +1,317 @@
+{
+  "3": {
+    "inputs": {
+      "unet_name": "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_pruned_w6a8_g32.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "1 · H3 Diffusion Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "clip_name": "qwen3.5_9b_ultra_uncensored_heretic_int8_convrot.safetensors",
+      "clip_type": "minimax",
+      "enable_platos_key": true,
+      "platos_key_file": "minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors",
+      "enable_vision_key": true,
+      "key_strength": 1,
+      "device": "default",
+      "reference_size": "auto"
+    },
+    "class_type": "CraftyTextEncoderLoader",
+    "_meta": {
+      "title": "2 · Crafty Text Encoder (+ Plato's Key)",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "vae_name": "minimax_h3_sol_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "3 · Video VAE (Sol VAE)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "lora_1": "None",
+      "strength_1": 1,
+      "enabled_1": true,
+      "lora_2": "None",
+      "strength_2": 1,
+      "enabled_2": true,
+      "lora_3": "None",
+      "strength_3": 1,
+      "enabled_3": true,
+      "lora_4": "None",
+      "strength_4": 1,
+      "enabled_4": true,
+      "lora_5": "None",
+      "strength_5": 1,
+      "enabled_5": true,
+      "lora_6": "None",
+      "strength_6": 1,
+      "enabled_6": true,
+      "model": [
+        "3",
+        0
+      ],
+      "clip": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "CraftyLoraStacker",
+    "_meta": {
+      "title": "4 · Crafty LoRA Stacker (6 Slots)",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "7": {
+    "inputs": {
+      "head_groups": 7,
+      "block_input": "release early",
+      "chunk_feed_forward": true,
+      "chunk_tokens": 4096,
+      "verify": false,
+      "final_layer": "chunked norm (bit-exact)",
+      "tuning": "auto",
+      "model": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3HeadGroupQKV",
+    "_meta": {
+      "title": "5 · HeadGroupQKV (auto)",
+      "aux_id": "Bartimaeous777/ComfyUI-H3-HeadGroupQKV",
+      "ver": "7681affb67704ba6eece7e5a4908ce1bd5aeeccd"
+    }
+  },
+  "8": {
+    "inputs": {
+      "shift_video": 12,
+      "shift_audio": 3,
+      "model": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "6 · Sigma Shift (12.0 / 3.0)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "9": {
+    "inputs": {
+      "seed": 0,
+      "mode": "randomize"
+    },
+    "class_type": "CraftySeedControl",
+    "_meta": {
+      "title": "Crafty Seed Control",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "10": {
+    "inputs": {
+      "value": 2560
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Canvas Width (32×)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "11": {
+    "inputs": {
+      "value": 1440
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Canvas Height (32×)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "12": {
+    "inputs": {
+      "prompt": "Editorial 35mm cinematic portrait of a traveler standing on a windswept coastal cliffside at golden hour, warm directional sunlight, crisp natural skin and wool coat texture, shallow depth of field.",
+      "width": [
+        "10",
+        0
+      ],
+      "height": [
+        "11",
+        0
+      ],
+      "length": 5,
+      "ref_image_size": "max",
+      "clip": [
+        "6",
+        1
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "H3 Still Prompt & Refs (Use <Picture 1..4>)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "13": {
+    "inputs": {
+      "UNKNOWN": 2560,
+      "UNKNOWN_1": 1440,
+      "UNKNOWN_2": 1,
+      "width": [
+        "10",
+        0
+      ],
+      "height": [
+        "11",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Fizgig True 1-Frame H3 Still Latent"
+    }
+  },
+  "18": {
+    "inputs": {
+      "model": [
+        "8",
+        0
+      ],
+      "conditioning": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "BasicGuider (CFG 1.0)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "19": {
+    "inputs": {
+      "noise_seed": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise (Linked)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "20": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler (euler)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "21": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1,
+      "model": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "Scheduler (8 steps · simple)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "22": {
+    "inputs": {
+      "noise": [
+        "19",
+        0
+      ],
+      "guider": [
+        "18",
+        0
+      ],
+      "sampler": [
+        "20",
+        0
+      ],
+      "sigmas": [
+        "21",
+        0
+      ],
+      "latent_image": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "1-Frame H3 Still Sampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "23": {
+    "inputs": {
+      "samples": [
+        "22",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Fizgig 5-Frame-Group Decode (Zero Banding)"
+    }
+  },
+  "24": {
+    "inputs": {
+      "filename_prefix": "Crafty/image/H3-Still",
+      "images": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Opening Still (Crafty/image/H3-Still)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  }
+}

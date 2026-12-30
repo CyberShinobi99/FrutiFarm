@@ -1,0 +1,136 @@
+{
+  "3": {
+    "inputs": {
+      "source_mode": "Video File (.mp4 / .mkv)",
+      "video_path": "",
+      "continuity_session": "default",
+      "continuity_clip": "",
+      "start_seconds": 0,
+      "duration_seconds": 2.4,
+      "force_fps": 24
+    },
+    "class_type": "CraftyMediaLoader",
+    "_meta": {
+      "title": "1 · Load & Trim Source Clip (24fps)",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "fps": [
+        "3",
+        2
+      ],
+      "enable_flat_field": false,
+      "flat_field_strength": 0.35,
+      "flat_field_radius": 48,
+      "enable_derope": false,
+      "derope_start_s": 0,
+      "derope_end_s": 0,
+      "derope_strength": 0.5,
+      "derope_prompt": "",
+      "enable_face_refine": false,
+      "face_denoise": 0.38,
+      "face_crop_size": 768,
+      "face_prompt": "close-up cinematic portrait of <Picture 1>, natural skin texture, crisp eyes",
+      "enable_deflicker": false,
+      "deflicker_strength": 0.35,
+      "deflicker_window": 5,
+      "cut_threshold": 0.22,
+      "upscaler": "Off (1.0x)",
+      "upscale_factor": 1.5,
+      "rtx_quality": "HIGHBITRATE_ULTRA",
+      "rtx_strength": 0.85,
+      "interp_mode": "Off (Keep FPS)",
+      "stream_codec": "H.265 (HEVC 10-bit NVENC)",
+      "stream_quality": 10,
+      "stream_prefix": "Crafty/Refine/master",
+      "enable_finish": false,
+      "sharpen": 0.25,
+      "exposure_ev": 0,
+      "contrast": 1,
+      "saturation": 1,
+      "film_grain": 0.02,
+      "seed": 42,
+      "flat_field_mode": "Guided (Vignette / Overlay)",
+      "flat_field_detail_preserve": 0.35,
+      "flat_field_preview": false,
+      "flat_field_notch_width": 1.5,
+      "flat_field_notch_depth": 0.85,
+      "flat_field_fine_mesh": false,
+      "rtx_denoise": 0,
+      "rtx_deblur": 0,
+      "images": [
+        "3",
+        0
+      ],
+      "audio": [
+        "3",
+        1
+      ]
+    },
+    "class_type": "CraftyRefineDesk",
+    "_meta": {
+      "title": "2 · Optional Source Restore (All OFF = 0.000s Bypass)",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "preset": "H3 Video Ref · Fast (0.25 MP ≈ 640×384)",
+      "custom_megapixels": 0.25,
+      "snap_multiple": "32",
+      "h3_frame_grid": "Cap 56f (~2.3s Fast)",
+      "downscale_only": true,
+      "fps": [
+        "4",
+        2
+      ],
+      "images": [
+        "4",
+        0
+      ],
+      "audio": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "CraftyRefNormalizer",
+    "_meta": {
+      "title": "3 · Normalize to H3 Token Budget (0% Crop)",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "frame_rate": [
+        "4",
+        2
+      ],
+      "codec": "H.265 (HEVC 10-bit NVENC)",
+      "quality": 10,
+      "filename_prefix": "Crafty/RefPrep/VideoRef",
+      "save_first_frame": false,
+      "save_last_frame": false,
+      "trim_leading_frames": 0,
+      "unload_after_save": false,
+      "images": [
+        "5",
+        0
+      ],
+      "audio": [
+        "5",
+        1
+      ]
+    },
+    "class_type": "CraftyVideoCombine",
+    "_meta": {
+      "title": "4 · Save H3-Ready Video Ref (10-bit NVENC)",
+      "cnr_id": "crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  }
+}

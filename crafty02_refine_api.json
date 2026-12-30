@@ -1,0 +1,147 @@
+{
+  "3": {
+    "inputs": {
+      "source_mode": "Video File (.mp4 / .mkv)",
+      "video_path": "Crafty/Showrunner/video_00009_audio.mp4",
+      "continuity_session": "default",
+      "continuity_clip": "",
+      "start_seconds": 0,
+      "duration_seconds": 0,
+      "force_fps": 0
+    },
+    "class_type": "CraftyMediaLoader",
+    "_meta": {
+      "title": "Crafty Media Loader (10-bit / Vault)",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "unet_name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Optional · RelayVSR 2x Model (Ctrl+M ON for RelayVSR)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "vae_name": "relayvsr_flash_vae_x2_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Optional · RelayVSR Flash VAE (Ctrl+M ON for RelayVSR)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "fps": [
+        "3",
+        2
+      ],
+      "enable_flat_field": false,
+      "flat_field_strength": 0.35,
+      "flat_field_radius": 48,
+      "enable_derope": false,
+      "derope_start_s": 0,
+      "derope_end_s": 0,
+      "derope_strength": 0.5,
+      "derope_prompt": "",
+      "enable_face_refine": false,
+      "face_denoise": 0.38,
+      "face_crop_size": 768,
+      "face_prompt": "close-up cinematic portrait of <Picture 1>, natural skin texture, crisp eyes",
+      "enable_deflicker": true,
+      "deflicker_strength": 0.35,
+      "deflicker_window": 5,
+      "cut_threshold": 0.22,
+      "upscaler": "RelayVSR 2x (Zero-RAM 4K/5K)",
+      "upscale_factor": 2,
+      "rtx_quality": "HIGHBITRATE_ULTRA",
+      "rtx_strength": 0.85,
+      "interp_mode": "StreamRIFE 60fps",
+      "stream_codec": "H.265 (HEVC 10-bit NVENC)",
+      "stream_quality": 10,
+      "stream_prefix": "Crafty/Refine/master",
+      "enable_finish": false,
+      "sharpen": 0.25,
+      "exposure_ev": 0,
+      "contrast": 1,
+      "saturation": 1,
+      "film_grain": 0.02,
+      "seed": 42,
+      "flat_field_mode": "Guided (Vignette / Overlay)",
+      "flat_field_detail_preserve": 0.35,
+      "flat_field_preview": false,
+      "flat_field_notch_width": 1.5,
+      "flat_field_notch_depth": 0.85,
+      "flat_field_fine_mesh": false,
+      "rtx_denoise": 0,
+      "rtx_deblur": 0,
+      "images": [
+        "3",
+        0
+      ],
+      "audio": [
+        "3",
+        1
+      ],
+      "relayvsr_model": [
+        "4",
+        0
+      ],
+      "relayvsr_vae": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "CraftyRefineDesk",
+    "_meta": {
+      "title": "Crafty Refine Desk",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  },
+  "7": {
+    "inputs": {
+      "frame_rate": [
+        "6",
+        2
+      ],
+      "codec": "H.265 (HEVC 10-bit NVENC)",
+      "quality": 10,
+      "filename_prefix": "Crafty/Refine/master",
+      "save_first_frame": true,
+      "save_last_frame": true,
+      "trim_leading_frames": 0,
+      "unload_after_save": false,
+      "images": [
+        "6",
+        0
+      ],
+      "audio": [
+        "6",
+        1
+      ],
+      "passthrough_video_path": [
+        "6",
+        3
+      ]
+    },
+    "class_type": "CraftyVideoCombine",
+    "_meta": {
+      "title": "Save Video (10-bit NVENC)",
+      "cnr_id": "crafty-studio",
+      "aux_id": "The-Anthropocene/crafty-studio",
+      "ver": "a0bd8536e414b9fab94ee9d74f6426b9cd1fc8f0"
+    }
+  }
+}
